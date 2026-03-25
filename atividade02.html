@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atividade 02</title>
+</head>
+<body>
+  <h1>Atividade 02 — Comentários e Depuração</h1>
+  <div id="output" aria-live="polite"></div>
+
+  <script type="text/javascript">
+    /*
+      Script melhorado em JavaScript:
+      - Usa `DOMContentLoaded` para garantir que o DOM esteja pronto;
+      - Substitui `document.write` por atualização do DOM em `#output`;
+      - Encapsula formatação de moeda com Intl.NumberFormat;
+      - Agrupa logs em uma função clara e evita variáveis globais desnecessárias.
+    */
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const nome = 'Maria'; // string: nome da pessoa
+      const idade = 25; // number: idade em anos
+      const cidade = 'São Paulo'; // string: cidade de residência
+      const profissao = 'Desenvolvedora'; // string: profissão
+      const salario = 4500.50; // number: salário mensal em R$
+
+      const formatCurrency = (value) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
+
+      function buildProfileHtml() {
+        return `
+          <p>Olá, <strong>${nome}</strong>!</p>
+          <ul>
+            <li><strong>Idade:</strong> ${idade}</li>
+            <li><strong>Cidade:</strong> ${cidade}</li>
+            <li><strong>Profissão:</strong> ${profissao}</li>
+            <li><strong>Salário:</strong> ${formatCurrency(salario)}</li>
+          </ul>
+        `;
+      }
+
+      // Logs separados no console para cada campo (mais fáceis de filtrar)
+      console.log('Nome:', nome);
+      console.log('Idade:', idade);
+      console.log('Cidade:', cidade);
+      console.log('Profissão:', profissao);
+      console.log('Salário:', formatCurrency(salario));
+
+      // Atualiza o conteúdo da página de forma segura
+      const output = document.getElementById('output');
+      if (output) output.innerHTML = buildProfileHtml();
+    });
+  </script>
+</body>
+</html>
